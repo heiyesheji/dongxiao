@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --notice-height: 54px; /* 大厂常用的紧凑型高度 */
+            --bg-color: #fff5f5;
+            --brand-red: #ff4d4f;
+        }
+
+        body { margin: 0; background: #f0f2f5; padding: 20px; font-family: sans-serif; }
+
+        /* 外层容器：大厂通常带有一个微弱的边框或阴影 */
+        .notice-bar {
+            display: flex;
+            align-items: center;
+            height: var(--notice-height);
+            background: var(--bg-color);
+            border-radius: 12px;
+            padding: 0 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 77, 79, 0.1);
+        }
+
+        /* 左侧固定图标 */
+        .notice-icon {
+            width: 32px;
+            height: 18px;
+            background: var(--brand-red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        /* 滚动视口 */
+        .notice-viewport {
+            flex: 1;
+            height: var(--notice-height);
+            overflow: hidden;
+        }
+
+        /* 滚动列表：4条数据 + 1条克隆 = 5条 */
+        .notice-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            /* 总时长 12s。
+               如果有 4 条原始数据，则动画需循环到第 5 条（克隆项）停下 
+            */
+            animation: move-up 12s cubic-bezier(0.645, 0.045, 0.355, 1) infinite;
+        }
+
+        .notice-item {
+            height: var(--notice-height);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .notice-item b { color: var(--brand-red); margin: 0 2px; }
+
+        /* 关键帧：分段停留策略 */
+        /* 0-20%看第一条, 20-25%切到第二条, 25-45%看第二条...以此类推 */
+        @keyframes move-up {
+            0%, 20% { transform: translateY(0); }
+            25%, 45% { transform: translateY(calc(var(--notice-height) * -1)); }
+            50%, 70% { transform: translateY(calc(var(--notice-height) * -2)); }
+            75%, 95% { transform: translateY(calc(var(--notice-height) * -3)); }
+            100% { transform: translateY(calc(var(--notice-height) * -4)); }
+        }
+
+        /* 右侧关闭按钮 */
+        .close-icon {
+            color: #999;
+            font-size: 18px;
+            margin-left: 8px;
+            padding: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="notice-bar">
+    <div class="notice-icon">通知</div>
+    
+    <div class="notice-viewport">
+        <ul class="notice-list">
+            <li class="notice-item">
+                <div>今日日常温/冷链可报货，仅剩<b>3:12:24</b></div>
+                <div style="font-size: 11px; color: #888;">再定<b>200</b>件，预计明日送达</div>
+            </li>
+            <li class="notice-item">
+                <div>太棒了！今日已达到起送标准！</div>
+                <div style="font-size: 11px; color: #888;">现在下单，预计明日送达</div>
+            </li>
+            <li class="notice-item">
+                <div>恭喜！今日已成功达到起送标准！</div>
+                <div style="font-size: 11px; color: #888;">下次报货日为<b>3月5日</b></div>
+            </li>
+            <li class="notice-item">
+                <div>今日报货已结束，未达起送量。</div>
+                <div style="font-size: 11px; color: #888;">整装待发！下次报货：<b>3月5日</b></div>
+            </li>
+            <li class="notice-item">
+                <div>今日日常温/冷链可报货，仅剩<b>3:12:24</b></div>
+                <div style="font-size: 11px; color: #888;">再定<b>200</b>件，预计明日送达</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="close-icon">×</div>
+</div>
+
+</body>
+</html>
